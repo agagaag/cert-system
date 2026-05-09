@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>证书核验详情</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; width: 90%; max-width: 400px; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top: 5px solid #1a73e8; }
+        h2 { text-align: center; color: #1a73e8; margin-bottom: 25px; }
+        .row { display: flex; margin-bottom: 15px; border-bottom: 1px solid #f0f0f0; padding-bottom: 8px; }
+        .label { width: 90px; color: #777; font-size: 14px; }
+        .value { color: #333; font-weight: bold; flex: 1; }
+        .stamp { text-align: center; margin-top: 20px; color: #27ae60; border: 2px solid #27ae60; display: inline-block; padding: 5px 15px; transform: rotate(-10deg); font-weight: bold; border-radius: 5px; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>证书核验成功</h2>
+    <div class="row"><div class="label">姓　　名：</div><div class="value" id="view-n">加载中...</div></div>
+    <div class="row"><div class="label">证件号码：</div><div class="value" id="view-i">加载中...</div></div>
+    <div class="row"><div class="label">职业名称：</div><div class="value" id="view-j">加载中...</div></div>
+    <div class="row"><div class="label">证书编码：</div><div class="value" id="view-c">加载中...</div></div>
+    <div class="row"><div class="label">成　　绩：</div><div class="value" id="view-s">加载中...</div></div>
+    
+    <div style="text-align: center;"><div class="stamp">官方认证</div></div>
+</div>
+
+<script>
+    // 页面加载时自动解析 URL 参数
+    window.onload = function() {
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById('view-n').innerText = params.get('n') || '-';
+        document.getElementById('view-i').innerText = params.get('i') || '-';
+        document.getElementById('view-j').innerText = params.get('j') || '-';
+        document.getElementById('view-c').innerText = params.get('c') || '-';
+        document.getElementById('view-s').innerText = params.get('s') || '-';
+    };
+</script>
+
+</body>
+</html>
